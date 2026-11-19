@@ -1,0 +1,74 @@
+/*!
+Theme Name: Pipebots
+Version: 1.0
+Author: Human
+Author URI: http://humanstudio.com/
+*/
+
+
+
+
+
+// Variables 
+
+$primary_colour: #173688;
+$hover_colour: #cf4d4d;
+$coloured_bg: #eee;
+
+$screen_l: 1200px;
+$screen_m: 1023px;
+$screen_s: 720px;
+
+$margin: 10px;
+
+$rfs-base-font-size: 0.8125rem; 
+
+
+
+
+// Mixins
+
+@mixin lg {
+  	@media (max-width: #{$screen_l}) {
+    	@content;
+  	}
+}
+
+@mixin md {
+  	@media (max-width: #{$screen_m}) {
+    	@content;
+  	}
+}
+
+@mixin sm {
+  	@media (max-width: #{$screen_s}) {
+    	@content;
+  	}
+}
+
+@mixin transition($transition) {
+    transition: $transition;
+}
+
+@mixin small-text {
+	font-size: 13px;  
+  font-family: 'Space Mono', monospace;
+}
+
+
+
+
+
+// Imports
+
+@import 'assets/scss/reset';
+@import 'assets/scss/rfs';
+@import 'assets/scss/typography';
+@import 'assets/scss/menus';
+@import 'assets/scss/layout';
+@import 'assets/scss/images';
+@import 'assets/scss/forms';
+@import 'assets/scss/widgets';
+@import 'assets/scss/embeds';
+@import 'assets/scss/slick';
+@import 'assets/scss/specific';

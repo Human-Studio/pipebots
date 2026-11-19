@@ -1,0 +1,151 @@
+// Header menu 
+
+ul#menu-header-menu {
+	font-size: 18px;
+	line-height: 1;
+	display:flex;
+	align-items: flex-end;
+	margin-bottom:10px;	
+	font-family: 'Space Mono', monospace;
+	
+
+	@include md {
+		display:block;
+		margin: 0;
+		background: rgba(255,255,255,0.97);
+		max-height: 0;	 	
+		width: 100%;
+		position: absolute;
+		text-align: left;
+		top: 0;
+		left: 0;
+		overflow: hidden;
+		z-index: 2;   
+		@include transition(all 0.5s ease-in-out);
+	}
+	
+	li {	
+		display: inline;	
+		margin: 0 20px;
+
+		@include lg {
+			margin: 0 15px;
+		}
+
+		@include md {
+			display:block;
+			margin:0;
+		}
+		
+		a {	
+			color: $primary_colour;
+
+			@include md {
+				display:block;
+				padding:20px;
+				border-bottom:1px solid rgba($primary_colour, 0.1);
+			}
+
+			&:hover {
+				color: $hover_colour;
+			}
+			
+		}
+		
+		&.icons a {	
+					
+			@include md {
+				display: inline-block;
+			}
+		}
+		
+		ul.children {
+			display: none;
+		}
+	}
+	
+	&.active {
+		max-height: 55em;
+	}
+}
+
+.social {
+	margin-bottom: auto;
+	
+	@include sm {
+		display: block;
+		margin: 20px 0;
+	}
+	
+	li {
+		display: inline;
+		font-size:25px;
+	}
+}
+
+a.menu-link {
+	display: none;
+	
+	@include md {	 	
+		display: table;	 	
+	 	position: absolute;
+	 	top: 0; 	 	
+	 	right: 0;	 	
+	 	z-index: 3;			
+	 	width: 40px;
+	 	height: 40px;
+		background: $primary_colour;
+		color: #fff;
+	 	text-decoration: none;
+	 	text-align: center;
+	 	@include transition(all 0.5s ease-in-out);
+
+	 	&:before {
+			font-family: 'Font Awesome\ 5 Free'; 
+			font-weight: 900;
+			content: "\f0c9";
+			display: table-cell;
+			vertical-align: middle;
+	 	}
+	}
+	
+	&.active:before {
+		content: "\f00d";
+	}
+}
+
+// Child menu (themes)
+
+ul.child {
+	font-size: 15px;
+	display:grid;
+	grid-gap: 1px;    
+	grid-template-columns: repeat(8, 1fr);
+	
+	@include md {
+		grid-template-columns: repeat(4, 1fr);
+	}
+
+	@include sm {
+		grid-template-columns: repeat(1, 1fr);
+	}
+
+	li {	
+		display:grid;
+		
+		a { 
+			background: #eee;
+			padding: 10px;
+
+			&:hover {
+				background: $primary_colour;	
+				color: #fff; 
+			}
+		}
+
+		&.current_page_item a {
+			background: $primary_colour;
+			color: #fff; 
+		}
+	}
+}

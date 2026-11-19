@@ -1,0 +1,140 @@
+body {
+	@include rfs(18);
+	line-height: 1.75;	
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	font-family: 'Work Sans', sans-serif;	
+	color:#333;
+}
+
+pre {
+	background: #eee;
+	padding: 10px;
+	font-family: 'Space Mono', monospace;
+}
+
+code {
+	background: #eee;	
+	font-family: 'Space Mono', monospace;
+}
+
+a {
+	color: $primary_colour;
+	text-decoration: none;
+    @include transition(all 0.25s ease-in-out);
+}
+
+a:hover {
+	color: $hover_colour;
+}
+
+p {
+	margin-bottom: 1.75rem;
+} 
+
+p:last-child {
+	margin-bottom: 0;
+}
+
+p.share {
+	font-size: 20px;
+	margin:0;
+	
+	a {
+		margin-right:5px;
+	}
+	
+	@include sm {
+		font-size: 20px;
+	}
+}
+
+ol, ul {
+	margin-bottom: 30px;
+}
+
+small {
+	display: inline-block;
+	@include small-text;
+}
+
+.small-text {
+	@include small-text;
+}
+
+strong {
+	font-weight: 700;
+}
+
+em { 
+	font-style: italic;
+}
+
+
+::selection {
+	background: $primary_colour; 
+	color: #fff;
+}
+
+::-moz-selection {
+	background: $primary_colour;	
+	color: #fff;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	line-height: 1.25;
+    margin-bottom: 1.5rem;
+}
+
+h1 {
+	@include rfs(35);
+	font-family: 'Space Mono', monospace;	
+	font-weight: 700;
+}
+
+h2 {
+	@include rfs(25);
+	font-family: 'Space Mono', monospace;	
+	font-weight: 700;
+}
+
+h3 {
+	@include rfs(20);	
+	font-weight: 700;
+}
+
+h4 {
+	@include rfs(15);
+}
+
+.date {
+	position: absolute;
+	top:0;
+	left:0;
+	background:(rgba($hover_colour,0.9));
+	color:#fff;
+	z-index: 2;
+	text-align: center;				
+	line-height: 1;
+
+	strong {
+		display:block;
+		font-size:50px;
+
+		@include sm {
+			font-size: 25px;
+		}
+	}
+	&.no-img {
+		position: relative;
+		height: 0%;
+
+		@include sm {
+			display: inline-block;
+		}
+	}
+}
+
+.red {
+	color: $hover_colour;
+}

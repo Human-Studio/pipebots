@@ -1,0 +1,53 @@
+form {
+	padding:30px;
+	border: 1px solid #eee;
+
+	@include sm {
+		padding: 10px;
+	}
+
+	span {
+		margin-bottom:30px;
+		display: block;
+
+		@include sm {
+			margin-bottom: 10px;
+		}
+	}
+}
+
+input, textarea {
+	border: 1px solid #ddd;
+	padding: 10px;		
+	max-width: 100%;
+	width:100%;	
+	font-family: 'Space Mono', monospace;	
+	font-size: 20px;  
+
+	@include sm {
+		font-size: 16px;
+	}
+}
+
+input[type=submit] {
+	cursor: pointer;
+	background: $primary-colour;
+	border: none;
+	color: #fff;
+	@include transition(all 0.25s ease-in-out);
+
+	&:hover {
+		background: $hover_colour;
+	}
+
+}
+
+div.wpcf7-response-output {
+	margin: 0;
+	padding: 10px;
+	border: 2px solid #3bc442;;
+}
+
+div.wpcf7-validation-errors, div.wpcf7-acceptance-missing {
+	border: 2px solid red;
+}
