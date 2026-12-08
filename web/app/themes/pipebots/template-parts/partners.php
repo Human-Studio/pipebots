@@ -1,38 +1,15 @@
-<article class="inset-width p-100 p-50-md p-20-sm">
+<div class="container container-sm col gap-50">
+	<?php if( have_rows('logos') ): while ( have_rows('logos') ) : the_row(); ?>
+		<h2 class="align-center m-0">
+			<?php echo get_sub_field('title'); ?>
+		</h2>
 
-	<?php
+		<div class="grid-3 gap-20">
+			<?php $images = get_sub_field('gallery');
 
-	if( have_rows('logos') ):
-
-	    while ( have_rows('logos') ) : the_row();
-			
-			$images = get_sub_field('gallery');
-			$size = 'logo'; 
-
-			echo '<h2 class="align-center">' . get_sub_field('title') . '</h2>';
-
-			echo '<ul class="inset-width mb-50 reset row center">';
-
-				if( $images ):
-
-				    foreach( $images as $image ): 
-				        
-				        $link = get_field('link', $image['ID']); ?>	
-
-				        <li class="col-33 col-50-md align-center p-50 p-20-sm"> 
-				        	<a href="<?php echo $link; ?>" target="_blank">
-								<img src="<?php echo $image['sizes']['thumbnail']; ?>" alt="<?php echo $image['alt']; ?>" />
-				        	</a>
-				        </li> 
-           		
-				  	<?php endforeach;
-				
-				endif; 
-
-			echo '</ul>';
-
-		endwhile;
-
-	endif; ?>
-
-</article>
+			if( $images ): foreach( $images as $image ): 
+				get_template_part( 'template-parts/card', 'partners', array( 'image' => $image ) ); 
+			endforeach; endif; ?>
+		</div>
+	<?php endwhile; endif; ?>
+</div>

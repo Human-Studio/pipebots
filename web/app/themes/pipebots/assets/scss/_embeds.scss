@@ -3,8 +3,7 @@
 	position: relative;
 	padding-bottom: 56.25%;
 	height: 0;
-	/* overflow: hidden; */
-
+	/* overflow: hidden; */	
 }
 
 .embed iframe,
@@ -15,6 +14,10 @@
 	left: 0;
 	width: 100%;
 	height:  100%;
+}
+
+article .embed {
+	margin-bottom: 50px;
 }
 
 // reCAPTCHA v3 badge

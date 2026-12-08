@@ -4,10 +4,9 @@ ul#menu-header-menu {
 	font-size: 18px;
 	line-height: 1;
 	display:flex;
-	align-items: flex-end;
 	margin-bottom:10px;	
 	font-family: 'Space Mono', monospace;
-	
+	gap:40px;
 
 	@include md {
 		display:block;
@@ -26,11 +25,6 @@ ul#menu-header-menu {
 	
 	li {	
 		display: inline;	
-		margin: 0 20px;
-
-		@include lg {
-			margin: 0 15px;
-		}
 
 		@include md {
 			display:block;
@@ -111,41 +105,5 @@ a.menu-link {
 	
 	&.active:before {
 		content: "\f00d";
-	}
-}
-
-// Child menu (themes)
-
-ul.child {
-	font-size: 15px;
-	display:grid;
-	grid-gap: 1px;    
-	grid-template-columns: repeat(8, 1fr);
-	
-	@include md {
-		grid-template-columns: repeat(4, 1fr);
-	}
-
-	@include sm {
-		grid-template-columns: repeat(1, 1fr);
-	}
-
-	li {	
-		display:grid;
-		
-		a { 
-			background: #eee;
-			padding: 10px;
-
-			&:hover {
-				background: $primary_colour;	
-				color: #fff; 
-			}
-		}
-
-		&.current_page_item a {
-			background: $primary_colour;
-			color: #fff; 
-		}
 	}
 }

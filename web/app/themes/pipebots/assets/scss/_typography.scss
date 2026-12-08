@@ -1,3 +1,14 @@
+::selection {
+	background: $primary_colour; 
+	color: #fff;
+}
+
+::-moz-selection {
+	background: $primary_colour;	
+	color: #fff;
+}
+
+
 body {
 	@include rfs(18);
 	line-height: 1.75;	
@@ -5,6 +16,15 @@ body {
 	-moz-osx-font-smoothing: grayscale;
 	font-family: 'Work Sans', sans-serif;	
 	color:#333;
+}
+
+.text-white {
+	color: #fff;
+
+	a {
+		color: #fff;
+		text-decoration: underline;
+	}
 }
 
 pre {
@@ -21,8 +41,15 @@ code {
 a {
 	color: $primary_colour;
 	text-decoration: none;
-    @include transition(all 0.25s ease-in-out);
+
+	&.stretched-link:after {
+		position: absolute;
+		inset: 0;
+		content: "";
+		z-index: 1;
+	}
 }
+
 
 a:hover {
 	color: $hover_colour;
@@ -37,20 +64,19 @@ p:last-child {
 }
 
 p.share {
-	font-size: 20px;
 	margin:0;
-	
-	a {
-		margin-right:5px;
-	}
-	
-	@include sm {
-		font-size: 20px;
-	}
+	justify-content: center;
+	align-items: center;
+	@include small-text;
 }
 
 ol, ul {
 	margin-bottom: 30px;
+}
+
+ul.no-style {
+	list-style: none;
+	padding: 0;
 }
 
 small {
@@ -62,7 +88,7 @@ small {
 	@include small-text;
 }
 
-strong {
+strong, .bold {
 	font-weight: 700;
 }
 
@@ -70,37 +96,29 @@ em {
 	font-style: italic;
 }
 
-
-::selection {
-	background: $primary_colour; 
-	color: #fff;
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4 {
+    margin-bottom: 1.5rem;	
 }
 
-::-moz-selection {
-	background: $primary_colour;	
-	color: #fff;
-}
-
-h1, h2, h3, h4, h5, h6 {
+h1, .h1 {	
 	line-height: 1.25;
-    margin-bottom: 1.5rem;
-}
-
-h1 {
-	@include rfs(35);
+	@include rfs(40);
+	font-weight: 600;	
 	font-family: 'Space Mono', monospace;	
-	font-weight: 700;
 }
 
-h2 {
-	@include rfs(25);
-	font-family: 'Space Mono', monospace;	
-	font-weight: 700;
+h2, .h2 {
+	@include rfs(30);
+	font-weight: 600;
+	margin: 3rem 0 1.5rem;		
+	line-height: 1.25;
 }
 
-h3 {
+h3, .h3 {
 	@include rfs(20);	
-	font-weight: 700;
+	font-weight: 600;	
+	margin: 3rem 0 1.5rem;	
+	line-height: 1.5;
 }
 
 h4 {
@@ -111,11 +129,12 @@ h4 {
 	position: absolute;
 	top:0;
 	left:0;
-	background:(rgba($hover_colour,0.9));
+	background:$hover_colour;
 	color:#fff;
 	z-index: 2;
 	text-align: center;				
 	line-height: 1;
+	padding:20px;
 
 	strong {
 		display:block;
@@ -137,4 +156,8 @@ h4 {
 
 .red {
 	color: $hover_colour;
+}
+	
+.align-center {
+	text-align: center;
 }

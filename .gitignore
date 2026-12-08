@@ -1,13 +1,12 @@
 # Application
-web/app/plugins/*
-!web/app/plugins/.gitkeep
-# Ignore Composer-installed mu-plugin directories; single-file mu-plugins are tracked intentionally
+web/app/plugins
 web/app/mu-plugins/*/
 web/app/themes/twentytwentyfive/
 web/app/upgrade
-web/app/uploads/*
-!web/app/uploads/.gitkeep
+web/app/uploads
 web/app/cache/*
+web/app/wflogs
+web/app/litespeed
 
 # WordPress
 web/wp
@@ -20,6 +19,7 @@ web/.htaccess
 .env
 .env.*
 !.env.example
+.envrc
 
 # Composer
 /vendor

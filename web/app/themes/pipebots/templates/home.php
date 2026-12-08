@@ -3,184 +3,58 @@
 Template Name: Home
 */
 
-get_header(); 
-						
-	if ( have_posts() ): while ( have_posts() ) : the_post(); ?>
-
-		<div class="intro bg-img-header p-50 p-20-sm" style="background-image: url(<?php the_field('background'); ?>)">
-			
-			<div class="width">
-		
-				<?php the_field('intro'); ?>
-				
-			</div>	
-			
+get_header(); ?>
+					
+<div style="background-image: url(<?php the_field('background'); ?>)">
+	<div class="container container-lg text-white">
+		<div class="container container-sm m-0 p-0">
+			<?php the_field('intro'); ?>
 		</div>
+	</div>	
+</div>
 
-	<?php endwhile; endif; ?>
+<section class="container container-lg col gap-50">
+	<?php
+	$args = array (
+		'posts_per_page'  => '5',
+		'post_type' => 'post',
+		'orderby' => 'date',
+		'order' => 'DESC',	
+		'category_name' => 'featured',
+	); ?>
 
-	<section class="p-10 home">
-
+	<div class="owl-carousel">
 		<?php
-				
-		$args = array (
-			'posts_per_page'  => '5',
-			'post_type' => 'post',
-			'orderby' => 'date',
-			'order' => 'DESC',	
-			'category_name' => 'Events',
-			'category__not_in' => '7',
-			'meta_key' => 'start_date',
-			'orderby' => 'meta_value',
-			'order' => 'ASC',			
-		);
-		
-		$events = new WP_Query( $args );
+		$gallery = new WP_Query( $args );
 
-		// If there are upcoming events, load in slick and events div
+		while ($gallery -> have_posts()) : $gallery -> the_post(); ?>
+			<div>
+				<div>
+					<p class="small-text m-0">
+						<?php $categories = get_post_categories_excluding_featured();
 
-		if ($events -> have_posts()) : 
+						if ( ! empty( $categories ) ) {
+							echo esc_html( $categories[0]->name );	
+						} ?>
+					</p>
 
-		?>
-
-		<div class="grid width">
-
-			<div class="_1 slick-slider">
-
-				<?php
-						
-				$args = array (
-					'posts_per_page'  => '5',
-					'post_type' => 'post',
-					'category_name' => 'featured'
-				);
-				
-				$gallery = new WP_Query( $args );
-
-				while ($gallery -> have_posts()) : $gallery -> the_post(); 
-
-				?>
-					
-					<div>
-
-						<div class="content p-20 blue-bg">
-
-							<?php exclude_post_categories("8"); ?>
-
-							<a href="<?php the_permalink(); ?>" title="<?php the_title_attribute(); ?>">
-								
-								<h1><?php the_title(); ?></h1>
-																
-							</a>
-
-						</div>
-
-						<div class="image">
-							
-							<a href="<?php the_permalink(); ?>" title="<?php the_title_attribute(); ?>">
-
-								<?php if ( has_post_thumbnail() ) { the_post_thumbnail('home'); } ?>
-							
-							</a>
-
-						</div>
-
-					</div>
-	                
-				<?php endwhile; $gallery->reset_postdata(); ?>
-
-			</div>
-				
-			<ul class="_2 reset p-20 red-bg">
-
-				Upcoming events<br><br>
-
-				<?php
-
-				while ($events -> have_posts()) : $events -> the_post(); 						
-
-				$image = wp_get_attachment_image_src( get_post_thumbnail_id($post->ID), 'thumbnail' ); ?>
-				
-		        	<li>
-							
-						<span class="small-text"><?php echo date("j", strtotime(get_field("start_date"))); ?>
-
-						<?php echo date("M", strtotime(get_field("start_date"))); ?> </span>
-
-						<br>
-						
-						<a href="<?php the_permalink(); ?>" title="<?php the_title_attribute(); ?>">
-
-							<h3><?php the_title(); ?></h3>
-
+					<h2 class="m-0">					
+						<a class="stretched-link" href="<?php the_permalink(); ?>" title="<?php the_title_attribute(); ?>">
+							<?php the_title(); ?>					
 						</a>
-
-		            </li>				       		
-		            
-				<?php endwhile; ?>
-
-			</ul>	
-
-		<?php // If there are no upcoming events, just load in slick
-
-		else: ?>
+					</h2>								
+				</div>
 		
-			<div class="slick-slider width">
-
-				<?php
-						
-				$args = array (
-					'posts_per_page'  => '5',
-					'post_type' => 'post',
-					'category_name' => 'featured'
-				);
-				
-				$gallery = new WP_Query( $args );
-
-				while ($gallery -> have_posts()) : $gallery -> the_post(); ?>
-					
-					<div>
-
-						<div class="content p-20 blue-bg">
-
-							<?php exclude_post_categories("8"); ?>
-
-							<a href="<?php the_permalink(); ?>" title="<?php the_title_attribute(); ?>">
-								
-								<h2><?php the_title(); ?></h2>
-																
-							</a>
-
-						</div>
-
-						<div class="image">
-							
-							<a href="<?php the_permalink(); ?>" title="<?php the_title_attribute(); ?>">
-
-								<?php if ( has_post_thumbnail() ) { the_post_thumbnail('home'); } ?>
-							
-							</a>
-
-						</div>
-
-					</div>
-		            
-				<?php endwhile; $gallery->reset_postdata(); ?>
-
+				<?php if ( has_post_thumbnail() ) { the_post_thumbnail('home'); } ?>
 			</div>
+		<?php endwhile; $gallery->reset_postdata(); ?>
+	</div>
 
-		<?php endif; ?>			
-		
-		<?php if ( have_posts() ): while ( have_posts() ) : the_post(); ?>						
-
-			<div class="home embed" style="margin-top:10px">
-					
-				<?php echo get_field('video'); ?>
+	<?php if ( have_posts() ): while ( have_posts() ) : the_post(); ?>						
+		<div class="embed">
+			<?php echo get_field('video'); ?>
+		</div>
+	<?php endwhile; endif; ?>	
+</section>
 				
-			</div>
-		
-		<?php endwhile; endif; ?>	
-
-	</section>
-						
 <?php get_footer(); ?>

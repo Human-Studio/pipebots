@@ -1,43 +1,24 @@
 <?php
 
-
-
-
-
 // Assign category and tags to pages
-
 function add_taxonomies_to_pages() {
-	
 	register_taxonomy_for_object_type( 'post_tag', 'page' );
 	register_taxonomy_for_object_type( 'category', 'page' );
-	
 }
-
 add_action( 'init', 'add_taxonomies_to_pages' );
 
 
-
-
-
 // Enable featured images
-
 add_theme_support( 'post-thumbnails' );
 
 
-
-
-
 // Custom image size example (name, width, height, crop)
-
 add_image_size( 'people', 250, 250, true );
-
 add_image_size( 'logo', 9999, 100, false );
-
 add_image_size( 'home', 1000, 500, true );
 
 
 // Enable custom menus
-
 function register_my_menus() {
   register_nav_menus(
     array(
@@ -47,139 +28,52 @@ function register_my_menus() {
     )
   );
 }
-
 add_action( 'init', 'register_my_menus' );
 
 
-
-
-
 // Wrap oEmbeds in a div (so we can make them responsive)
-
-add_filter( 'embed_oembed_html', 'oembed_filter', 10, 4 ) ;
-
 function oembed_filter($html, $url, $attr, $post_ID) {
-	
 	$return = '<div class="embed">'.$html.'</div>';
 	return $return;
-
 }
-
-
-
+add_filter( 'embed_oembed_html', 'oembed_filter', 10, 4 ) ;
 
 
 // Excerpt length
-
 function new_excerpt_length($length) {
-	
-    return 40;
-    
+    return 40; 
 }
-
 add_filter('excerpt_length', 'new_excerpt_length');
 
 
-
-
-
 // Read more link after excerpt
-
 function new_excerpt_more( $more ) {
-	
 	return ' (<a class="read-more" href="'. get_permalink( get_the_ID() ) . '">' . __('Read More') . '</a>)';
-	
 }
-
 add_filter( 'excerpt_more', 'new_excerpt_more' );
 
 
-
-
-
 // Child pages menu
-
 function child_pages_list() {
-   
     global $post;
     
     if($post->post_parent){
         $ancestors = array_reverse(get_post_ancestors($post->ID));
         return $ancestors[0];
     }
-    
     return $post->ID;
-    
 }
-
-
-
 
 
 // Check if page has children
-
 function has_children() {
-
 	global $post;
-
 	return count( get_posts( array('post_parent' => $post->ID, 'post_type' => $post->post_type) ) );
-
 }
 
 
-
-
-
-
-// Post nav 
-
-function post_nav(){
-
-	echo '<ul class="posts reset row">';
-
-	$next_post = get_next_post(); 
-	$prev_post = get_previous_post(); 
-	
-	if (!empty( $prev_post )):
-		
-		$prevThumbnail = get_the_post_thumbnail_url( $prev_post->ID );
-
-		echo '<li class="col-50 bg-img" style="background-image: url(' . $prevThumbnail . ')"><a href="' . get_the_permalink($prev_post) . '"><div class="gradient"></div><h3><i class="fas fa-angle-double-left"></i> ' . $prev_post->post_title . '</h3></a></li>';	
-		else: echo '<li class="empty col-50"></li>';
-
-	endif;	
-
-	if (!empty( $next_post )):
-
-		$nextThumbnail = get_the_post_thumbnail_url( $next_post->ID );
-
-		echo '<li class="col-50 bg-img" style="text-align:right; background-image: url(' . $nextThumbnail . ')"><a href="' . get_the_permalink($next_post) . '"><div class="gradient"></div><h3>' . $next_post->post_title . ' <i class="fas fa-angle-double-right"></i></h3></a></li>';	
-
-		else: echo '<li class="empty col-50"></li>';
-
-	endif;
-
-	echo '</ul>';	
-
-}
-
-
-
-
-
-// Regster sidebar & footer widgets
-
+// Regster footer widgets
 function register_widgets() {
-	register_sidebar( array(
-		'name' => __( 'Sidebar Widgets' ),
-		'id' => 'sidebar-widgets',
-		'description' => __( 'Appears on the side of posts and pages' ),
-		'before_widget' => '<div id="%1$s" class="widget %2$s">',
-		'after_widget' => '</div>',
-		'before_title' => '<h4>',
-		'after_title' => '</h4>',
-	) );
-	
 	register_sidebar( array(
 		'name' => __( 'Footer Widgets' ),
 		'id' => 'footer-widgets',
@@ -189,22 +83,14 @@ function register_widgets() {
 		'before_title' => '<p>',
 		'after_title' => '</p>',
 	) );
-
-	
 }
-
 add_action( 'widgets_init', 'register_widgets' );
 
 
-
-
-
 // Register post type
-
 function people_post_type() {
    
     // Labels
-    	
     $singular = 'Person';
 	$plural = 'People';
 	$labels = array(
@@ -223,7 +109,6 @@ function people_post_type() {
 	);
 	
 	// Register post type
-	
 	register_post_type( str_replace(' ', '-', strtolower($plural)) , array(
 		'labels' => $labels,
 		'public' => true,
@@ -233,19 +118,13 @@ function people_post_type() {
 	) );
 	
 }
-
 add_action( 'init', 'people_post_type', 0 );
 
 
-
-
-
 // Register custom taxonomy
-
 function custom_taxonomy() {
 	
 	// Labels
-	
 	$singular = 'Role';
 	$plural = 'Roles';
 	$labels = array(
@@ -262,7 +141,6 @@ function custom_taxonomy() {
 	);
 	
 	// Register and attach to 'people' post type
-	
 	register_taxonomy( str_replace(' ', '-', strtolower($plural)), 'people', array(
 		'labels' => $labels,
 		'public' => true,
@@ -274,15 +152,22 @@ function custom_taxonomy() {
 		'rewrite' => false,
 	) );
 }
-
 add_action( 'init', 'custom_taxonomy', 0 );
 
 
+//Exclude 'featured' when displaying post category on homepage carousel
+function get_post_categories_excluding_featured($post_id = null) {
+    $categories = get_the_category($post_id);
 
+    $categories = array_filter($categories, function($category) {
+        return $category->slug !== 'featured';
+    });
+
+    return array_values($categories);
+}
 
 
 // Alter the output of the default gallery (for use in the footer image widget)
-
 add_filter('post_gallery', 'my_post_gallery', 10, 2);
 function my_post_gallery($output, $attr) {
     global $post;
@@ -327,35 +212,25 @@ function my_post_gallery($output, $attr) {
     foreach ($attachments as $id => $attachment) {
         
         // Fetch the image & url acf
-        
         global $post;
         
         $img = wp_get_attachment_image_src($id, 'thumbnail');
 		$link = get_field('link', $id);
 		
 		if ($link): 
-		
 	        $output .= "<a href='$link' target='_blank'>";
 	        $output .= "<img src='{$img[0]}'>";        
 	        $output .= "</a>";
-        
         else :
-        
 	        $output .= "<img src='{$img[0]}'>";        
-        
         endif;        
-        
     }
 
     return $output;
 }
 
 
-
-
-
 // Social media links from acf options page
-
 function social_media($text = false) {
 	
 	// Get the fields	
@@ -423,53 +298,7 @@ function social_media($text = false) {
        $output .= "</ul>";
 		
     echo $output;
-
 }
-
-
-
-
-// Exclude category from listing using id 
-
-function exclude_post_categories($excl='', $spacer=' ') {
-  
-  global $post;
-  
-  $categories = get_the_category($post->ID);
-
-  if (!empty($categories)) {
-
-    $exclude = $excl;
-    $exclude = explode(",", $exclude);
-    $thecount = count(get_the_category()) - count($exclude);
-
-    foreach ($categories as $cat) {
-
-      $html = '';
-
-      if (!in_array($cat->cat_ID, $exclude)) {
-
-        $html .= '<a href="' . get_category_link($cat->cat_ID) . '" ';
-        $html .= 'title="' . $cat->cat_name . '">' . $cat->cat_name . '</a>';
-
-        if ($thecount > 0) {
-
-          $html .= $spacer;
-
-        }
-
-        $thecount--;
-
-        echo $html;
-
-      }
-
-    }
-
-  }
-
-}
-
 
 
 /**

@@ -1,0 +1,53 @@
+.owl-carousel {
+    .owl-item > div {
+		display:grid;  
+		grid-template-columns: 1fr 2fr;
+		padding: 20px;
+		gap: 20px;
+		background: #eee;
+		
+		@include md {
+			grid-template-columns: 1fr 1fr;
+		} 
+
+		@include sm {
+			grid-template-columns: 1fr;
+		} 
+        
+        img {
+			width: 100%;
+			height: auto;
+			aspect-ratio: 16/9;
+			object-fit: cover;
+		}
+	}
+
+	.owl-dots {
+		position: absolute;
+		bottom:0;
+		left: 0;
+		display: flex; 
+		gap: 15px;
+		padding: 20px;
+		
+		@include md {
+			position: relative;
+			background: #eee;
+
+		}
+	}
+
+ 	button.owl-dot {	
+		background: $primary_colour;
+		cursor: pointer;
+		width: 20px;
+		height: 20px;
+		border-radius: 15px;    
+		@include transition(all 0.25s ease-in-out);
+		
+		&:hover,
+		&.active {	
+			background: $hover_colour;
+		}
+	}
+}

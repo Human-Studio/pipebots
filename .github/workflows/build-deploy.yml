@@ -1,0 +1,53 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches:
+      - staging
+      - master
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref_name == 'master' && 'production' || 'staging' }}
+
+    steps:
+      - uses: actions/checkout@v2
+      
+      - name: Create auth.json
+        run: |
+         composer config -a  http-basic.connect.advancedcustomfields.com '${{ secrets.ACF_KEY }}'  '${{ secrets.WP_HOME }}'
+
+      - name: install wp cli
+        run: composer require wp-cli/wp-cli
+        
+      - name: Install wp cli dotenv
+        run: composer require aaemnnosttv/wp-cli-dotenv-command:^2.0
+        
+      - name: Validate composer.json and composer.lock
+        run: composer validate --no-check-all
+  
+      - name: Install Composer dependencies
+        run: composer install --prefer-dist --no-progress
+        
+      - name: Create env file with salts and set variables
+        run: |
+          vendor/bin/wp dotenv init
+          vendor/bin/wp dotenv set DB_NAME '${{ secrets.DB_NAME }}'
+          vendor/bin/wp dotenv set DB_USER '${{ secrets.DB_USER }}'
+          vendor/bin/wp dotenv set DB_PASSWORD '${{ secrets.DB_PASSWORD }}'
+          vendor/bin/wp dotenv set DB_PREFIX '${{ secrets.DB_PREFIX }}'
+          vendor/bin/wp dotenv set WP_ENV ${{ github.ref_name == 'master' && 'production' || 'staging' }}
+          vendor/bin/wp dotenv set WP_HOME '${{ secrets.WP_HOME }}'
+          vendor/bin/wp dotenv set WP_SITEURL '${{ secrets.WP_HOME }}/wp'
+          vendor/bin/wp dotenv salts generate
+          
+      - name: rsync deployments
+        uses: burnett01/rsync-deployments@v9
+        with:
+          switches: -avzr --delete --exclude='uploads/' --exclude='.git' --exclude='.gitkeep' --exclude='.gitignore' --exclude='/.git' --exclude='/.github' --exclude='.htaccess' --exclude='litespeed/' --exclude='wflogs/' --exclude='wordfence-waf.php'
+          remote_path: '${{ secrets.REMOTE_PATH }}'
+          remote_host: '${{ secrets.REMOTE_HOST }}'
+          remote_user: '${{ secrets.SSH_USER }}'
+          remote_key: '${{ secrets.SSH_KEY }}'    
+          remote_key_pass: '${{ secrets.SSH_KEY_PASSPHRASE }}'
