@@ -6,11 +6,7 @@ Author URI: http://humanstudio.com/
 */
 
 
-
-
-
 // Variables 
-
 $primary_colour: #173688;
 $hover_colour: #cf4d4d;
 $coloured_bg: #eee;
@@ -24,10 +20,7 @@ $margin: 10px;
 $rfs-base-font-size: 0.8125rem; 
 
 
-
-
 // Mixins
-
 @mixin lg {
   	@media (max-width: #{$screen_l}) {
     	@content;
@@ -51,16 +44,12 @@ $rfs-base-font-size: 0.8125rem;
 }
 
 @mixin small-text {
-	font-size: 13px;  
-  font-family: 'Space Mono', monospace;
+	font-size: 15px;  
+  	font-family: 'Space Mono', monospace;
 }
 
 
-
-
-
 // Imports
-
 @import 'assets/scss/reset';
 @import 'assets/scss/rfs';
 @import 'assets/scss/typography';
@@ -70,5 +59,5 @@ $rfs-base-font-size: 0.8125rem;
 @import 'assets/scss/forms';
 @import 'assets/scss/widgets';
 @import 'assets/scss/embeds';
-@import 'assets/scss/slick';
-@import 'assets/scss/specific';
+@import 'assets/scss/owl.carousel.min'
+;@import 'assets/scss/owl.theme.default';

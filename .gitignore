@@ -8,6 +8,9 @@ web/app/upgrade
 web/app/uploads/*
 !web/app/uploads/.gitkeep
 web/app/cache/*
+web/app/wflogs
+web/app/litespeed
+web/app/uploads
 
 # WordPress
 web/wp
@@ -20,6 +23,7 @@ web/.htaccess
 .env
 .env.*
 !.env.example
+.envrc
 
 # Composer
 /vendor

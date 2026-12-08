@@ -1,29 +1,14 @@
 jQuery(document).ready(function(){
 	
-	
-	// Gallery
-	
-	jQuery('.slick-slider').slick({
-		dots: true,
-		infinite: true,
-		autoplay: true,
-		autoplaySpeed: 5000,
-		speed: 500,
-		slidesToShow: 1,
-		arrows: true, 
-		centerMode: false,
-		adaptiveHeight: true,
-		useTransform: true,
-		cssEase: 'ease-out',
-  	});
+	jQuery('.owl-carousel').owlCarousel({
+		loop:true,
+		margin:10,
+		nav:false,
+		items: 1,
+		autoHeight:true
+	})
   	
-  	jQuery('.slick-dots').prepend(jQuery('.slick-prev'));
-
-  	jQuery('.slick-dots').append(jQuery('.slick-next'));
-  	
-
   	// Responsive nav
-	  	
   	var $menu = jQuery('ul.menu'),
 		$menulink = jQuery('.menu-link');
 
