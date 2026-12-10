@@ -16,7 +16,7 @@ jobs:
       
       - name: Create auth.json
         run: |
-         composer config -a  http-basic.connect.advancedcustomfields.com '${{ secrets.ACF_KEY }}'  '${{ secrets.WP_HOME }}'
+         composer config -a  http-basic.connect.advancedcustomfields.com '${{ secrets.ACF_KEY }}'  'https://pipebots.ac.uk'
 
       - name: install wp cli
         run: composer require wp-cli/wp-cli
